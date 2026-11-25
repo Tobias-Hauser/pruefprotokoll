@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prüfprotokoll DGUV V3 · MechatronikerDev</title>
+<meta name="description" content="Prüfung ortsveränderlicher elektrischer Geräte nach DGUV Vorschrift 3 und DIN EN 50699 (VDE 0702): Sichtprüfung, Messwerte mit automatischer Grenzwertprüfung, Protokoll und Historie pro Gerät.">
+<meta name="theme-color" content="#16191d">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=3">
+<script src="qrcode.min.js"></script>
+</head>
+<body>
+<header class="kopf">
+  <div class="rahmen kopf-innen">
+    <div>
+      <p class="kennung">DGUV V3 · DIN EN 50699 (VDE 0702)</p>
+      <h1>Prüfprotokoll</h1>
+      <p class="unter" id="untertitel">Ortsveränderliche elektrische Geräte prüfen und dokumentieren</p>
+    </div>
+    <nav id="nav" class="modul-nav" hidden>
+      <a href="#" data-view="uebersicht">Geräte</a>
+      <a href="#neu" data-view="neu" id="navNeu">+ Gerät</a>
+      <button type="button" id="demoEnde" hidden>Demo beenden</button>
+    </nav>
+  </div>
+</header>
+<div id="demoHinweis" class="demo-hinweis" hidden><div class="rahmen">Demo: Die Daten bleiben nur in diesem Browser. <button type="button" class="link" id="demoReset">Demo zurücksetzen</button></div></div>
+
+<main class="rahmen" id="inhalt"></main>
+
+<footer class="rahmen fuss">
+  <p>Grenzwerte nach DIN EN 50699 (VDE 0702) und DIN EN 50678 (VDE 0701), Prüffristen nach DGUV Vorschrift 3 und DGUV Information 203-071. Die Bewertung ist eine Hilfe. Verantwortlich für die Prüfung bleibt die Elektrofachkraft, maßgeblich sind die Normen und die Herstellerangaben.</p>
+</footer>
+<div id="toast" class="toast" role="status"></div>
+<script src="app.js?v=3"></script>
+</body>
+</html>
