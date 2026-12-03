@@ -10,6 +10,9 @@ const API = LOKAL ? 'http://localhost:8093/wartung-api' : '/api';
 const TOKEN_KEY = 'md-token';
 const DEMO_KEY = 'pruefprotokoll-demo-v1';
 const DEMO_AKTIV = 'pruefprotokoll-demo';
+const DEMO_AUS = 'pruefprotokoll-demo-aus'; // Demo in dieser Sitzung bewusst beendet
+const ssGet = k => { try { return sessionStorage.getItem(k); } catch (e) { return null; } };
+const ssSet = (k, v) => { try { k && v ? sessionStorage.setItem(k, v) : sessionStorage.removeItem(k); } catch (e) { /* egal */ } };
 const MESSGERAET_KEY = 'pruefprotokoll-messgeraet';
 const BALD_TAGE = 30;
 const IN_SHELL = (() => { try { return window.top !== window && window.top.location.host === location.host; } catch (e) { return false; } })();
@@ -251,7 +254,7 @@ function ansichtStart() {
         </div>
       </div>
     </div>`;
-  $('#demoStart').onclick = () => { lsSet(DEMO_AKTIV, '1'); start(); };
+  $('#demoStart').onclick = () => { lsSet(DEMO_AKTIV, '1'); ssSet(DEMO_AUS, ''); start(); };
   $('#mdRegistrieren').onclick = () => OBEN('#/registrieren');
   $('#mdAnmelden').onclick = () => OBEN('#/anmelden');
 }
@@ -617,13 +620,14 @@ function route() {
 async function start() {
   modus = null; ich = null;
   if (lsGet(TOKEN_KEY)) { try { ich = await api('GET', '/ich'); modus = 'server'; lsDel(DEMO_AKTIV); } catch (e) { /* Token ungültig */ } }
-  if (!modus && lsGet(DEMO_AKTIV)) modus = 'demo';
+  // Ohne Anmeldung startet direkt die Demo mit Beispieldaten
+  if (!modus && (lsGet(DEMO_AKTIV) || !ssGet(DEMO_AUS))) modus = 'demo';
   if (modus) { try { await store.laden(); } catch (e) { toast(e.message, true); } }
   kopf();
   route();
 }
 
-$('#demoEnde').onclick = () => { lsDel(DEMO_AKTIV); start(); };
+$('#demoEnde').onclick = () => { lsDel(DEMO_AKTIV); ssSet(DEMO_AUS, '1'); start(); };
 $('#demoReset').onclick = () => { lsDel(DEMO_KEY); ausfuehren(async () => {}, 'Demo zurückgesetzt', ''); };
 window.addEventListener('hashchange', route);
 window.addEventListener('storage', e => { if (e.key === TOKEN_KEY) start(); });
